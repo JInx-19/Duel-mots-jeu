@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duel des Mots</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="brand">
+        <span class="badge">05</span>
+        <h1>Duel des Mots</h1>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-card">
+          <span class="stat-label">Manche</span>
+          <span class="stat-value" id="round-display">1 / 3</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Temps</span>
+          <span class="stat-value" id="timer-display">01:00</span>
+        </div>
+        <div class="stat-card highlight">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="score-display">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-board">
+      <section class="play-area">
+        <div class="word-composer">
+          <div id="word-preview" class="word-preview" aria-live="polite">
+            <span class="placeholder">Cliquez sur les lettres ou tapez un mot...</span>
+          </div>
+          <div id="feedback" class="feedback"></div>
+        </div>
+
+        <div id="letters-grid" class="letters-grid"></div>
+
+        <div class="controls">
+          <button id="btn-submit" class="btn btn-primary">Valider le mot</button>
+          <button id="btn-clear" class="btn btn-secondary">Effacer</button>
+          <button id="btn-shuffle" class="btn btn-secondary">Mélanger</button>
+          <button id="btn-next" class="btn btn-accent">Manche suivante</button>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>Mots trouvés</h2>
+          <span id="words-count" class="count-pill">0</span>
+        </div>
+        <ul id="words-list" class="words-list">
+          <li class="empty-state">Aucun mot validé pour l'instant.</li>
+        </ul>
+      </aside>
+    </main>
+  </div>
+
+  <div id="end-modal" class="modal hidden">
+    <div class="modal-card">
+      <h2>Fin de la partie !</h2>
+      <p class="final-score-label">Votre score final</p>
+      <div id="final-score" class="final-score">0 pts</div>
+      <p id="final-summary" class="final-summary"></p>
+      <button id="btn-restart" class="btn btn-primary">Nouvelle partie</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
